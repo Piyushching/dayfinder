@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DayFinder</title>
+  <style>
+    /* Reset & Base */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    body {
+      background: linear-gradient(135deg, #1f1c2c, #928dab);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #fff;
+    }
+
+    /* Card */
+    .container {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(12px);
+      border-radius: 16px;
+      padding: 40px;
+      width: 350px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .container:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.4);
+    }
+
+    /* Title */
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      letter-spacing: 1px;
+    }
+
+    /* Input */
+    input[type="date"] {
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      outline: none;
+      width: 100%;
+      margin-bottom: 20px;
+      transition: box-shadow 0.3s ease;
+    }
+    input[type="date"]:focus {
+      box-shadow: 0 0 8px #00e0ff;
+    }
+
+    /* Button */
+    button {
+      background: #00e0ff;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+    button:hover {
+      background: #00bcd4;
+      transform: scale(1.05);
+    }
+
+    /* Result */
+    .result {
+      margin-top: 25px;
+      font-size: 1.2rem;
+      font-weight: 500;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .result.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>DayFinder</h1>
+    <input type="date" id="dateInput">
+    <button onclick="findDay()">Find Day</button>
+    <div id="result" class="result"></div>
+  </div>
+
+  <script>
+    function findDay() {
+      const dateInput = document.getElementById("dateInput").value;
+      const resultDiv = document.getElementById("result");
+
+      if (!dateInput) {
+        resultDiv.textContent = "Please select a date!";
+        resultDiv.classList.add("show");
+        return;
+      }
+
+      const date = new Date(dateInput);
+      const options = { weekday: 'long' };
+      const dayName = new Intl.DateTimeFormat('en-US', options).format(date);
+
+      resultDiv.textContent = `That day is a ${dayName}.`;
+      resultDiv.classList.add("show");
+    }
+  </script>
+</body>
+</html>
